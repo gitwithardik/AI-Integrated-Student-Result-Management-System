@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h3>NLP Feedback Analysis</h3>
+  <form method="post" class="form-grid feedback-form">
+    <select name="student_id" required>
+      <option value="">Select Student</option>
+      {% for s in students %}
+      <option value="{{ s.id }}">{{ s.roll_number }} - {{ s.full_name }}</option>
+      {% endfor %}
+    </select>
+    <input name="teacher_name" placeholder="Teacher Name" required />
+    <textarea name="feedback_text" placeholder="Write teacher feedback for sentiment analysis..." required></textarea>
+    <button type="submit">Analyze Feedback</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="row-between">
+    <h3>Feedback Records</h3>
+    <input class="table-search" data-table-target="feedback-table" type="search" placeholder="Search feedback..." />
+  </div>
+  <div class="table-wrap">
+    <table id="feedback-table">
+      <thead><tr><th>Student</th><th>Teacher</th><th>Feedback</th><th>Sentiment</th><th>Score</th><th>Date</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for f in feedback_items %}
+        <tr>
+          <td>{{ f.roll_number }} - {{ f.full_name }}</td>
+          <td>{{ f.teacher_name }}</td>
+          <td>{{ f.feedback_text }}</td>
+          <td><span class="badge {{ 'pass' if f.sentiment_label == 'Positive' else 'fail' if f.sentiment_label == 'Negative' else '' }}">{{ f.sentiment_label }}</span></td>
+          <td>{{ f.sentiment_score }}</td>
+          <td>{{ f.created_at }}</td>
+          <td><form method="post" action="{{ url_for('delete_feedback', feedback_id=f.id) }}"><button class="danger" type="submit">Delete</button></form></td>
+        </tr>
+        {% else %}<tr><td colspan="7">No feedback analyzed.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="cards">
+  <article class="card metric-card"><p>Cohort Size</p><h2>{{ summary.total }}</h2></article>
+  <article class="card metric-card"><p>High Risk</p><h2>{{ summary.high_risk }}</h2></article>
+  <article class="card metric-card"><p>Medium Risk</p><h2>{{ summary.medium_risk }}</h2></article>
+  <article class="card metric-card"><p>Average Score</p><h2>{{ summary.avg_predicted }}%</h2></article>
+</section>
+
+<section class="card">
+  <div class="row-between">
+    <h3>Academic Intelligence Center</h3>
+    <div class="row-actions">
+      <a class="btn" href="{{ url_for('export_ai_report_csv') }}">Export AI Report</a>
+      <a class="btn secondary-btn" href="{{ url_for('interventions_page') }}">Plan Interventions</a>
+    </div>
+  </div>
+  <p class="hint">This screen combines AI prediction, risk scoring, study plans, and teacher intervention tracking into one academic decision console.</p>
+</section>
+
+<section class="split-grid">
+  <article class="card">
+    <h3>High Risk Watchlist</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Roll</th><th>Name</th><th>Risk</th><th>Factors</th><th>Action</th></tr></thead>
+        <tbody>
+          {% for s in high_risk %}
+          <tr>
+            <td>{{ s.roll_number }}</td>
+            <td>{{ s.full_name }}</td>
+            <td><span class="badge fail">{{ s.risk_level }}</span></td>
+            <td>{{ s.risk_factors }}</td>
+            <td><a class="btn secondary-btn" href="{{ url_for('teacher_student_ai_profile', student_id=s.id) }}">Profile</a></td>
+          </tr>
+          {% else %}<tr><td colspan="5">No high risk students detected.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>Top Performers</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Roll</th><th>Name</th><th>Score</th><th>Predicted %</th></tr></thead>
+        <tbody>
+          {% for s in toppers %}
+          <tr>
+            <td>{{ s.roll_number }}</td>
+            <td>{{ s.full_name }}</td>
+            <td>{{ s.performance_score }}</td>
+            <td>{{ s.predicted_percentage }}</td>
+          </tr>
+          {% else %}<tr><td colspan="4">No performance data yet.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

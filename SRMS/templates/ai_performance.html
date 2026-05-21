@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="cards">
+  <article class="card metric-card"><p>Students Analyzed</p><h2>{{ summary.total }}</h2></article>
+  <article class="card metric-card"><p>High Risk</p><h2>{{ summary.high_risk }}</h2></article>
+  <article class="card metric-card"><p>Average Predicted</p><h2>{{ summary.avg_predicted }}%</h2></article>
+</section>
+<section class="card">
+  <div class="row-between">
+    <h3>AI Performance Prediction</h3>
+    <div class="row-actions">
+      <input class="table-search" data-table-target="ai-table" type="search" placeholder="Search predictions..." />
+      <a class="btn" href="{{ url_for('export_ai_report_csv') }}">Export CSV</a>
+    </div>
+  </div>
+  <p class="hint">DecisionTreeClassifier predicts pass/fail risk using marks, attendance, assignment score, and NLP feedback sentiment.</p>
+  <div class="table-wrap">
+    <table id="ai-table">
+      <thead><tr><th>Roll</th><th>Name</th><th>Score</th><th>Marks %</th><th>Attendance %</th><th>Assignment %</th><th>Predicted %</th><th>Prediction</th><th>Risk</th><th>Risk Factors</th><th>AI Recommendations</th><th>Profile</th></tr></thead>
+      <tbody>
+        {% for p in predictions %}
+        <tr>
+          <td>{{ p.roll_number }}</td>
+          <td>{{ p.full_name }}</td>
+          <td>{{ p.performance_score }}</td>
+          <td>{{ p.marks_percentage }}</td>
+          <td>{{ p.attendance_percentage }}</td>
+          <td>{{ p.assignment_percentage }}</td>
+          <td>{{ p.predicted_percentage }}</td>
+          <td><span class="badge {{ 'pass' if p.predicted_status == 'PASS' else 'fail' }}">{{ p.predicted_status }}</span></td>
+          <td>{{ p.risk_level }}</td>
+          <td>{{ p.risk_factors }}</td>
+          <td>
+            {% for item in p.recommendations %}
+            <div>{{ item }}</div>
+            {% endfor %}
+          </td>
+          <td><a class="btn secondary-btn" href="{{ url_for('teacher_student_ai_profile', student_id=p.id) }}">View</a></td>
+        </tr>
+        {% else %}<tr><td colspan="12">No student data available for prediction.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

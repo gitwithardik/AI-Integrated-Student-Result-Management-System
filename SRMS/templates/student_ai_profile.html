@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="student-hero card">
+  <div>
+    <p class="landing-kicker">{{ 'Teacher View' if teacher_view else 'Student View' }}</p>
+    <h3>{{ profile.roll_number }} - {{ profile.full_name }}</h3>
+    <p class="hint">{{ profile.class_name }} academic intelligence profile</p>
+  </div>
+  <div class="score-ring">
+    <span>{{ profile.performance_score }}</span>
+    <small>AI Score</small>
+  </div>
+</section>
+
+<section class="cards">
+  <article class="card metric-card"><p>Marks</p><h2>{{ profile.marks_percentage }}%</h2></article>
+  <article class="card metric-card"><p>Attendance</p><h2>{{ profile.attendance_percentage }}%</h2></article>
+  <article class="card metric-card"><p>Assignments</p><h2>{{ profile.assignment_percentage }}%</h2></article>
+  <article class="card metric-card"><p>Predicted</p><h2>{{ profile.predicted_percentage }}%</h2></article>
+</section>
+
+<section class="split-grid">
+  <article class="card">
+    <h3>Prediction</h3>
+    <p><span class="badge {{ 'pass' if profile.predicted_status == 'PASS' else 'fail' }}">{{ profile.predicted_status }}</span></p>
+    <p class="hint">Risk level: {{ profile.risk_level }} | {{ profile.risk_factors }}</p>
+    <h3>AI Recommendations</h3>
+    {% for item in profile.recommendations %}
+    <p>{{ item }}</p>
+    {% endfor %}
+  </article>
+
+  <article class="card">
+    <h3>Personalized Study Plan</h3>
+    {% for item in profile.study_plan %}
+    <p>{{ item }}</p>
+    {% endfor %}
+  </article>
+</section>
+
+<section class="split-grid">
+  <article class="card">
+    <h3>Recent Assignments</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Title</th><th>Subject</th><th>Due</th><th>Marks</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for a in profile.assignment_records %}
+          <tr><td>{{ a.title }}</td><td>{{ a.subject }}</td><td>{{ a.due_date }}</td><td>{{ a.marks_obtained }} / {{ a.max_marks }}</td><td>{{ a.status }}</td></tr>
+          {% else %}<tr><td colspan="5">No assignment records.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>Recent Attendance</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Status</th><th>Marked By</th></tr></thead>
+        <tbody>
+          {% for a in profile.attendance_records %}
+          <tr><td>{{ a.attendance_date }}</td><td>{{ a.status }}</td><td>{{ a.marked_by }}</td></tr>
+          {% else %}<tr><td colspan="3">No attendance records.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<section class="split-grid">
+  <article class="card">
+    <h3>Feedback Sentiment</h3>
+    {% for f in profile.feedback_items %}
+    <p><strong>{{ f.sentiment_label }} ({{ f.sentiment_score }})</strong> - {{ f.feedback_text }}</p>
+    {% else %}<p class="hint">No feedback analyzed.</p>{% endfor %}
+  </article>
+
+  <article class="card">
+    <h3>Intervention History</h3>
+    {% for i in profile.interventions %}
+    <p><strong>{{ i.priority }} | {{ i.status }}</strong> - {{ i.action_plan }} Follow up: {{ i.follow_up_date }}</p>
+    {% else %}<p class="hint">No intervention plans.</p>{% endfor %}
+  </article>
+</section>
+{% endblock %}

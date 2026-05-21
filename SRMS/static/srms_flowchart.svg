@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="1810" viewBox="0 0 980 1810" role="img" aria-labelledby="title desc">
+  <title id="title">Student Result Management System Flowchart</title>
+  <desc id="desc">A clean Student Result Management System flowchart with dark, clearly visible connecting lines and labeled decision paths.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#3f3f46"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.16"/>
+    </filter>
+    <style>
+      .bg { fill: #ffffff; }
+      .connector { fill: none; stroke: #3f3f46; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .connector-alt { fill: none; stroke: #52525b; stroke-width: 3.1; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .label { font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #374151; }
+      .node-title { font-family: "Segoe UI", Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .node-subtitle { font-family: "Segoe UI", Arial, sans-serif; font-size: 15px; fill: #dbeafe; }
+      .decision-text { font-family: "Segoe UI", Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #374151; }
+      .terminator { fill: #454843; }
+      .login, .student { fill: #0f4f8f; }
+      .role, .calc { fill: #44349a; }
+      .admin { fill: #873a16; }
+      .teacher, .valid { fill: #00644f; }
+      .notify { fill: #2f6708; }
+      .draft { fill: #85500c; }
+      .decision { fill: #ffffff; stroke: #3f3f46; stroke-width: 3.2; }
+      .db { fill: #ffffff; stroke: #3f3f46; stroke-width: 3.2; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="980" height="1810"/>
+
+  <!-- Flowchart nodes -->
+  <rect class="terminator" x="390" y="30" width="200" height="58" rx="29" filter="url(#shadow)"/>
+  <text class="node-title" x="490" y="66" text-anchor="middle">Start</text>
+
+  <rect class="login" x="305" y="130" width="370" height="82" rx="10" filter="url(#shadow)"/>
+  <text class="node-title" x="490" y="164" text-anchor="middle">User login</text>
+  <text class="node-subtitle" x="490" y="190" text-anchor="middle">Admin / teacher / student</text>
+
+  <path class="decision" d="M490 250 L640 320 L490 390 L340 320 Z" filter="url(#shadow)"/>
+  <text class="decision-text" x="490" y="328" text-anchor="middle">Authenticated?</text>
+
+  <rect class="role" x="305" y="450" width="370" height="70" rx="10" filter="url(#shadow)"/>
+  <text class="node-title" x="490" y="494" text-anchor="middle">Identify role</text>
+
+  <rect class="admin" x="30" y="590" width="240" height="84" rx="8" filter="url(#shadow)"/>
+  <text class="node-title" x="150" y="625" text-anchor="middle">Admin panel</text>
+  <text class="node-subtitle" x="150" y="652" text-anchor="middle">Manage users, courses</text>
+
+  <rect class="teacher" x="330" y="590" width="320" height="84" rx="8" filter="url(#shadow)"/>
+  <text class="node-title" x="490" y="625" text-anchor="middle">Teacher dashboard</text>
+  <text class="node-subtitle" x="490" y="652" text-anchor="middle">Enter / update marks</text>
+
+  <rect class="student" x="710" y="590" width="240" height="84" rx="8" filter="url(#shadow)"/>
+  <text class="node-title" x="830" y="625" text-anchor="middle">Student portal</text>
+  <text class="node-subtitle" x="830" y="652" text-anchor="middle">View results</text>
+
+  <rect class="valid" x="305" y="760" width="370" height="84" rx="10" filter="url(#shadow)"/>
+  <text class="node-title" x="490" y="795" text-anchor="middle">Validate marks data</text>
+  <text class="node-subtitle" x="490" y="822" text-anchor="middle">Check range, missing fields</text>
+
+  <path class="decision" d="M490 885 L620 945 L490 1005 L360 945 Z" filter="url(#shadow)"/>
+  <text class="decision-text" x="490" y="952" text-anchor="middle">Valid?</text>
+
+  <rect class="calc" x="305" y="1060" width="370" height="84" rx="10" filter="url(#shadow)"/>
+  <text class="node-title" x="490" y="1095" text-anchor="middle">Compute grades &amp; GPA</text>
+  <text class="node-subtitle" x="490" y="1122" text-anchor="middle">Apply grading rules</text>
+
+  <path class="db" d="M365 1205 C365 1179 615 1179 615 1205 L615 1285 C615 1311 365 1311 365 1285 Z" filter="url(#shadow)"/>
+  <path class="db" d="M365 1205 C365 1231 615 1231 615 1205"/>
+  <text class="decision-text" x="490" y="1256" text-anchor="middle">Store in database</text>
+
+  <path class="decision" d="M490 1330 L640 1400 L490 1470 L340 1400 Z" filter="url(#shadow)"/>
+  <text class="decision-text" x="490" y="1408" text-anchor="middle">Publish results?</text>
+
+  <rect class="notify" x="710" y="1365" width="240" height="70" rx="9" filter="url(#shadow)"/>
+  <text class="node-title" x="830" y="1409" text-anchor="middle">Notify students</text>
+
+  <rect class="draft" x="305" y="1520" width="250" height="70" rx="9" filter="url(#shadow)"/>
+  <text class="node-title" x="430" y="1563" text-anchor="middle">Hold as draft</text>
+
+  <rect class="student" x="710" y="1510" width="240" height="70" rx="9" filter="url(#shadow)"/>
+  <text class="node-title" x="830" y="1554" text-anchor="middle">Student views results</text>
+
+  <path class="decision" d="M830 1630 L960 1690 L830 1750 L700 1690 Z" filter="url(#shadow)"/>
+  <text class="decision-text" x="830" y="1697" text-anchor="middle">Appeal?</text>
+
+  <rect class="terminator" x="720" y="1770" width="220" height="58" rx="29" filter="url(#shadow)"/>
+  <text class="node-title" x="830" y="1806" text-anchor="middle">End</text>
+
+  <!-- Main route -->
+  <path class="connector" d="M490 88 L490 130"/>
+  <path class="connector" d="M490 212 L490 250"/>
+  <path class="connector" d="M490 390 L490 450"/>
+  <text class="label" x="515" y="426">Yes</text>
+  <path class="connector" d="M490 520 L490 590"/>
+  <text class="label" x="516" y="562">Teacher</text>
+  <path class="connector" d="M490 674 L490 760"/>
+  <path class="connector" d="M490 844 L490 885"/>
+  <path class="connector" d="M490 1005 L490 1060"/>
+  <text class="label" x="515" y="1035">Yes</text>
+  <path class="connector" d="M490 1144 L490 1179"/>
+  <path class="connector" d="M490 1311 L490 1330"/>
+
+  <!-- Authentication failure loop -->
+  <path class="connector-alt" d="M340 320 L220 320 L220 171 L305 171"/>
+  <text class="label" x="190" y="304">No</text>
+
+  <!-- Role branches -->
+  <path class="connector" d="M305 485 L150 485 L150 590"/>
+  <text class="label" x="94" y="471">Admin</text>
+  <path class="connector" d="M675 485 L830 485 L830 590"/>
+  <text class="label" x="798" y="471">Student</text>
+
+  <!-- Admin and student side paths -->
+  <path class="connector-alt" d="M150 674 L150 720 L490 720 L490 760"/>
+  <path class="connector-alt" d="M830 674 L830 1365"/>
+
+  <!-- Invalid marks loop -->
+  <path class="connector-alt" d="M360 945 L220 945 L220 802 L305 802"/>
+  <text class="label" x="236" y="925">No</text>
+
+  <!-- Publish result routes -->
+  <path class="connector" d="M640 1400 L710 1400"/>
+  <text class="label" x="658" y="1382">Yes</text>
+  <path class="connector-alt" d="M340 1400 L220 1400 L220 1555 L305 1555"/>
+  <text class="label" x="235" y="1384">No</text>
+  <path class="connector" d="M830 1435 L830 1510"/>
+
+  <!-- Appeal and finish -->
+  <path class="connector" d="M830 1580 L830 1630"/>
+  <path class="connector" d="M830 1750 L830 1770"/>
+  <text class="label" x="856" y="1762">No</text>
+  <path class="connector-alt" d="M700 1690 L650 1690 L650 1730 L80 1730 L80 632 L330 632"/>
+  <text class="label" x="654" y="1672">Yes</text>
+</svg>

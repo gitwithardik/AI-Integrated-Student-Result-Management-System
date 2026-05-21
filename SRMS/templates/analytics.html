@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h3>Analytics Dashboard</h3>
+  <p class="hint">Matplotlib generates this dashboard image from the live SQLite data and saves it inside the static folder.</p>
+  <img class="analytics-image" src="{{ url_for('static', filename=image_name) }}" alt="Academic analytics dashboard" />
+</section>
+
+<section class="cards">
+  <article class="card metric-card"><p>Total Students Analyzed</p><h2>{{ predictions|length }}</h2></article>
+  <article class="card metric-card"><p>Average Result</p><h2>{{ ((results|sum(attribute='percentage')) / (results|length))|round(1) if results else 0 }}%</h2></article>
+  <article class="card metric-card"><p>High Risk Students</p><h2>{{ predictions|selectattr('risk_level', 'equalto', 'High')|list|length }}</h2></article>
+</section>
+{% endblock %}

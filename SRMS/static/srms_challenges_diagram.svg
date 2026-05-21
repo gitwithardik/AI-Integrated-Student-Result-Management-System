@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="430" viewBox="0 0 1600 430" role="img" aria-labelledby="title desc">
+  <title id="title">Student Result Management System Challenges</title>
+  <desc id="desc">A clean hierarchy diagram listing the key challenges in a Student Result Management System.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.18"/>
+    </filter>
+    <style>
+      .bg { fill: #ffffff; }
+      .line { fill: none; stroke: #2f2f2f; stroke-width: 3.2; stroke-linecap: square; stroke-linejoin: round; }
+      .root { fill: #45ad4d; }
+      .box { fill: #e9e9e9; stroke: #333333; stroke-width: 2.6; }
+      .root-text { font-family: "Segoe UI", Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #ffffff; }
+      .box-text { font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; font-weight: 600; fill: #111827; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1600" height="430"/>
+
+  <!-- Root node -->
+  <rect class="root" x="560" y="28" width="480" height="86" rx="12" filter="url(#shadow)"/>
+  <text class="root-text" x="800" y="64" text-anchor="middle">Student Result Management System</text>
+  <text class="root-text" x="800" y="94" text-anchor="middle">Challenges</text>
+
+  <!-- Main connectors -->
+  <path class="line" d="M800 114 L800 165"/>
+  <path class="line" d="M42 165 L1558 165"/>
+
+  <!-- Top row branches -->
+  <path class="line" d="M240 165 L240 204"/>
+  <path class="line" d="M520 165 L520 204"/>
+  <path class="line" d="M800 165 L800 204"/>
+  <path class="line" d="M1080 165 L1080 204"/>
+  <path class="line" d="M1360 165 L1360 204"/>
+
+  <!-- Top row boxes -->
+  <rect class="box" x="116" y="204" width="248" height="72" rx="8" filter="url(#shadow)"/>
+  <text class="box-text" x="240" y="235" text-anchor="middle">Manual Errors &amp;</text>
+  <text class="box-text" x="240" y="261" text-anchor="middle">Miscalculations</text>
+
+  <rect class="box" x="396" y="204" width="248" height="72" rx="8" filter="url(#shadow)"/>
+  <text class="box-text" x="520" y="235" text-anchor="middle">Data Redundancy &amp;</text>
+  <text class="box-text" x="520" y="261" text-anchor="middle">Inconsistency</text>
+
+  <rect class="box" x="676" y="204" width="248" height="72" rx="8" filter="url(#shadow)"/>
+  <text class="box-text" x="800" y="249" text-anchor="middle">Lack of Transparency</text>
+
+  <rect class="box" x="956" y="204" width="248" height="72" rx="8" filter="url(#shadow)"/>
+  <text class="box-text" x="1080" y="249" text-anchor="middle">Poor Data Security</text>
+
+  <rect class="box" x="1236" y="204" width="248" height="72" rx="8" filter="url(#shadow)"/>
+  <text class="box-text" x="1360" y="249" text-anchor="middle">Time-Consuming Processes</text>
+
+  <!-- Lower row branches -->
+  <path class="line" d="M240 276 L240 328"/>
+  <path class="line" d="M520 276 L520 328"/>
+  <path class="line" d="M800 276 L800 328"/>
+  <path class="line" d="M1080 276 L1080 328"/>
+  <path class="line" d="M1360 276 L1360 328"/>
+
+  <!-- Lower row boxes -->
+  <rect class="box" x="116" y="328" width="248" height="72" rx="8" filter="url(#shadow)"/>
+  <text class="box-text" x="240" y="359" text-anchor="middle">Difficulty Handling Large</text>
+  <text class="box-text" x="240" y="385" text-anchor="middle">Data</text>
+
+  <rect class="box" x="396" y="328" width="248" height="72" rx="8" filter="url(#shadow)"/>
+  <text class="box-text" x="520" y="373" text-anchor="middle">No Centralized Database</text>
+
+  <rect class="box" x="676" y="328" width="248" height="72" rx="8" filter="url(#shadow)"/>
+  <text class="box-text" x="800" y="373" text-anchor="middle">Limited Student Access</text>
+
+  <rect class="box" x="956" y="328" width="248" height="72" rx="8" filter="url(#shadow)"/>
+  <text class="box-text" x="1080" y="373" text-anchor="middle">Delay in Result Publication</text>
+
+  <rect class="box" x="1236" y="328" width="248" height="72" rx="8" filter="url(#shadow)"/>
+  <text class="box-text" x="1360" y="373" text-anchor="middle">Poor Record Maintenance</text>
+</svg>

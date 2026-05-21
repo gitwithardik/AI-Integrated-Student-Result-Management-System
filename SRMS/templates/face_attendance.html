@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h3>OpenCV Face Detection Attendance</h3>
+  <p class="hint">Select a student, start the webcam, then capture a frame. Flask uses OpenCV Haar Cascade detection and marks today's attendance when a face is found.</p>
+  <div class="form-grid">
+    <select id="faceStudent" required>
+      <option value="">Select Student</option>
+      {% for s in students %}
+      <option value="{{ s.id }}">{{ s.roll_number }} - {{ s.full_name }}</option>
+      {% endfor %}
+    </select>
+    <button id="startCamera" type="button">Start Camera</button>
+    <button id="captureFace" type="button">Detect & Mark Present</button>
+  </div>
+  <div class="camera-grid">
+    <video id="cameraPreview" autoplay playsinline></video>
+    <canvas id="cameraCanvas"></canvas>
+  </div>
+  <div id="faceStatus" class="hint"></div>
+</section>
+{% endblock %}

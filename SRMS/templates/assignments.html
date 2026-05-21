@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h3>Add Assignment</h3>
+  <form method="post" class="form-grid">
+    <select name="student_id" required>
+      <option value="">Select Student</option>
+      {% for s in students %}
+      <option value="{{ s.id }}">{{ s.roll_number }} - {{ s.full_name }}</option>
+      {% endfor %}
+    </select>
+    <input name="title" placeholder="Assignment Title" required />
+    <input name="subject" placeholder="Subject" required />
+    <input name="due_date" type="date" value="{{ today }}" required />
+    <input name="max_marks" type="number" min="1" step="0.01" placeholder="Max Marks" required />
+    <input name="marks_obtained" type="number" min="0" step="0.01" placeholder="Marks Obtained" required />
+    <select name="status">
+      <option value="Submitted">Submitted</option>
+      <option value="Pending">Pending</option>
+      <option value="Late">Late</option>
+    </select>
+    <input name="remarks" placeholder="Remarks" />
+    <button type="submit">Save Assignment</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="row-between">
+    <h3>Assignment Records</h3>
+    <input class="table-search" data-table-target="assignments-table" type="search" placeholder="Search assignments..." />
+  </div>
+  <div class="table-wrap">
+    <table id="assignments-table">
+      <thead><tr><th>Roll</th><th>Name</th><th>Title</th><th>Subject</th><th>Due</th><th>Marks</th><th>Status</th><th>Assignment %</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for a in assignments %}
+        <tr>
+          <td>{{ a.roll_number }}</td>
+          <td>{{ a.full_name }}</td>
+          <td>{{ a.title }}</td>
+          <td>{{ a.subject }}</td>
+          <td>{{ a.due_date }}</td>
+          <td>{{ a.marks_obtained }} / {{ a.max_marks }}</td>
+          <td>{{ a.status }}</td>
+          <td>{{ percentages.get(a.student_id, 0) }}</td>
+          <td><form method="post" action="{{ url_for('delete_assignment', assignment_id=a.id) }}"><button class="danger" type="submit">Delete</button></form></td>
+        </tr>
+        {% else %}<tr><td colspan="9">No assignments added.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

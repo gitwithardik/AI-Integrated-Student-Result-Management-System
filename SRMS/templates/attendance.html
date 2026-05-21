@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h3>Mark Attendance</h3>
+  <form method="post" class="form-grid">
+    <select name="student_id" required>
+      <option value="">Select Student</option>
+      {% for s in students %}
+      <option value="{{ s.id }}">{{ s.roll_number }} - {{ s.full_name }}</option>
+      {% endfor %}
+    </select>
+    <input name="attendance_date" type="date" value="{{ today }}" required />
+    <select name="status" required>
+      <option value="Present">Present</option>
+      <option value="Absent">Absent</option>
+    </select>
+    <button type="submit">Save Attendance</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="row-between">
+    <h3>Attendance Records</h3>
+    <input class="table-search" data-table-target="attendance-table" type="search" placeholder="Search attendance..." />
+  </div>
+  <div class="table-wrap">
+    <table id="attendance-table">
+      <thead><tr><th>Date</th><th>Roll</th><th>Name</th><th>Status</th><th>Marked By</th><th>Attendance %</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td>{{ r.attendance_date }}</td>
+          <td>{{ r.roll_number }}</td>
+          <td>{{ r.full_name }}</td>
+          <td><span class="badge {{ 'pass' if r.status == 'Present' else 'fail' }}">{{ r.status }}</span></td>
+          <td>{{ r.marked_by }}</td>
+          <td>{{ percentages.get(r.student_id, 0) if r.student_id is defined else '-' }}</td>
+          <td><form method="post" action="{{ url_for('delete_attendance', attendance_id=r.id) }}"><button class="danger" type="submit">Delete</button></form></td>
+        </tr>
+        {% else %}<tr><td colspan="7">No attendance records added.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

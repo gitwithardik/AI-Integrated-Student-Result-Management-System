@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card chatbot-card">
+  <h3>AI Academic Chatbot</h3>
+  <form method="post" class="chatbot-form">
+    <input name="question" value="{{ question }}" placeholder="Ask about marks, attendance, assignments, feedback, or risk..." required />
+    <button type="submit">Ask</button>
+  </form>
+  {% if reply %}
+  <div class="chat-reply">
+    <strong>Chatbot</strong>
+    <p>{{ reply }}</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

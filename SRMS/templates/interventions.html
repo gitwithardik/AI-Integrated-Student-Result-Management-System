@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h3>Create Intervention Plan</h3>
+  <form method="post" class="form-grid intervention-form">
+    <select name="student_id" required>
+      <option value="">Select Student</option>
+      {% for s in students %}
+      <option value="{{ s.id }}">{{ s.roll_number }} - {{ s.full_name }}</option>
+      {% endfor %}
+    </select>
+    <select name="priority">
+      <option value="High">High Priority</option>
+      <option value="Medium" selected>Medium Priority</option>
+      <option value="Low">Low Priority</option>
+    </select>
+    <input name="follow_up_date" type="date" value="{{ today }}" required />
+    <select name="status">
+      <option value="Open">Open</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Closed">Closed</option>
+    </select>
+    <textarea name="action_plan" placeholder="Mentoring plan, remedial tasks, parent meeting notes, assignment recovery steps..." required></textarea>
+    <button type="submit">Create Plan</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="row-between">
+    <h3>AI Suggested Students</h3>
+    <input class="table-search" data-table-target="suggestions-table" type="search" placeholder="Search suggestions..." />
+  </div>
+  <div class="table-wrap">
+    <table id="suggestions-table">
+      <thead><tr><th>Roll</th><th>Name</th><th>Risk</th><th>Factors</th><th>Recommended Action</th></tr></thead>
+      <tbody>
+        {% for p in predictions if p.risk_level != 'Low' %}
+        <tr>
+          <td>{{ p.roll_number }}</td>
+          <td>{{ p.full_name }}</td>
+          <td>{{ p.risk_level }}</td>
+          <td>{{ p.risk_factors }}</td>
+          <td>{{ p.recommendations[0] }}</td>
+        </tr>
+        {% else %}<tr><td colspan="5">No intervention suggestions right now.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="row-between">
+    <h3>Intervention Tracker</h3>
+    <input class="table-search" data-table-target="plans-table" type="search" placeholder="Search plans..." />
+  </div>
+  <div class="table-wrap">
+    <table id="plans-table">
+      <thead><tr><th>Student</th><th>Priority</th><th>Plan</th><th>Follow Up</th><th>Status</th><th>Update</th></tr></thead>
+      <tbody>
+        {% for p in plans %}
+        <tr>
+          <td>{{ p.roll_number }} - {{ p.full_name }}</td>
+          <td>{{ p.priority }}</td>
+          <td>{{ p.action_plan }}</td>
+          <td>{{ p.follow_up_date }}</td>
+          <td>{{ p.status }}</td>
+          <td>
+            <form method="post" action="{{ url_for('update_intervention_status', plan_id=p.id) }}" class="inline-form">
+              <select name="status">
+                <option value="Open" {{ 'selected' if p.status == 'Open' else '' }}>Open</option>
+                <option value="In Progress" {{ 'selected' if p.status == 'In Progress' else '' }}>In Progress</option>
+                <option value="Closed" {{ 'selected' if p.status == 'Closed' else '' }}>Closed</option>
+              </select>
+              <button type="submit">Save</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}<tr><td colspan="6">No intervention plans created.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

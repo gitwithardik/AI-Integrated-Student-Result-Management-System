@@ -1,0 +1,7 @@
+Flask
+reportlab
+scikit-learn
+matplotlib
+textblob
+opencv-python
+numpy
